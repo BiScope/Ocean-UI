@@ -1,0 +1,43 @@
+body {
+  @apply m-0 p-0;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+main {
+  @apply flex flex-col min-h-screen;
+}
+
+/* Custom text selection styles for light mode */
+::selection {
+  background-color: oklch(0.2 0 0);
+  color: oklch(0.98 0 0);
+}
+
+::-moz-selection {
+  background-color: oklch(0.2 0 0);
+  color: oklch(0.98 0 0);
+}
+
+/* Custom text selection styles for dark mode */
+.dark ::selection {
+  background-color: oklch(0.95 0 0);
+  color: oklch(0.15 0 0);
+}
+
+.dark ::-moz-selection {
+  background-color: oklch(0.95 0 0);
+  color: oklch(0.15 0 0);
+}
+
+/* Hide default Fumadocs copy button */
+.mdx-code-block-wrapper button[aria-label="Copy Text"],
+.mdx-code-block button[aria-label="Copy Text"],
+figure button[aria-label="Copy Text"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
